@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>AI Resume Analyser</title>
+<style>
+body{font-family:Arial; background:#f0f2f5; text-align:center; padding:30px}
+.box{background:white; padding:25px; border-radius:15px; width:500px; margin:auto}
+button{background:#4CAF50; color:white; padding:12px 20px; border:none; border-radius:8px; font-size:16px}
+textarea{width:95%; height:100px; margin:10px 0}
+.score{font-size:50px; color:#4CAF50; font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🤖 AI Resume Analyser</h2>
+<form method="POST" enctype="multipart/form-data">
+<p>Resume PDF Upload Maadu:</p>
+<input type="file" name="resume" accept=".pdf" required><br><br>
+<p>Job Description Haaku:</p>
+<textarea name="job_desc" placeholder="Ex: We need Python, SQL, Flask developer..." required></textarea><br>
+<button type="submit">Analyse Maadu</button>
+</form>
+{% if score is defined %}
+<hr>
+<div class="score">{{ score }}/100</div>
+<p><b>Matched:</b> {{ matched }}</p>
+<p><b>Missing:</b> {{ missing }}</p>
+{% endif %}
+</div>
+</body>
+</html>
